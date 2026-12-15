@@ -1,0 +1,9 @@
+---
+import { person } from '../data/site';
+---
+<footer class="border-t border-line">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-8 text-sm text-muted">
+    <p>© {new Date().getFullYear()} {person.name}. {person.location}.</p>
+    <p class="font-mono text-xs">{person.domain}</p>
+  </div>
+</footer>

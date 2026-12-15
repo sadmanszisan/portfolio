@@ -1,0 +1,20 @@
+---
+import { hero } from '../data/site';
+---
+<section id="top" class="mx-auto max-w-6xl px-5 pb-20 pt-16 md:pt-28">
+  <p class="eyebrow">{hero.eyebrow}</p>
+  <h1 class="mt-5 max-w-4xl font-display text-4xl leading-[1.08] tracking-tight md:text-6xl">{hero.headline}</h1>
+  <p class="mt-7 max-w-2xl text-lg leading-relaxed text-muted">{hero.summary}</p>
+  <div class="mt-9 flex flex-wrap gap-3">
+    <a href="#work" class="bg-accent px-6 py-3 text-sm font-medium text-white hover:bg-ink">Explore Selected Work</a>
+    <a href="#contact" class="border border-ink px-6 py-3 text-sm font-medium hover:bg-ink hover:text-paper">Start a Conversation</a>
+  </div>
+  <ul class="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4" aria-label="Focus areas">
+    {hero.focus.map((f, i) => (
+      <li class="bg-paper p-5">
+        <span class="font-mono text-xs text-accent">0{i + 1}</span>
+        <p class="mt-2 text-sm font-medium">{f}</p>
+      </li>
+    ))}
+  </ul>
+</section>

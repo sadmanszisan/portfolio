@@ -1,0 +1,69 @@
+---
+import { person, inquiryTypes } from '../data/site';
+const field = 'mt-2 w-full border border-line bg-white px-3 py-2.5 text-sm focus:border-accent';
+---
+<section id="contact" class="border-t border-line bg-white">
+  <div class="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-5">
+    <div class="md:col-span-2">
+      <p class="eyebrow">Contact</p>
+      <h2 class="mt-3 font-display text-3xl tracking-tight md:text-4xl">Start a conversation</h2>
+      <p class="mt-4 leading-relaxed text-muted">For clinic web projects, prototypes, partnerships or roles. A short note on what you are building is enough.</p>
+      <dl class="mt-8 space-y-4 text-sm">
+        <div><dt class="font-mono text-xs uppercase tracking-widest text-muted">Email</dt><dd><a class="text-accent underline underline-offset-4" href={`mailto:${person.email}`}>{person.email}</a></dd></div>
+        <div><dt class="font-mono text-xs uppercase tracking-widest text-muted">LinkedIn</dt><dd><a class="text-accent underline underline-offset-4" href={person.linkedin} target="_blank" rel="noopener noreferrer">{person.linkedinLabel}</a></dd></div>
+        <div><dt class="font-mono text-xs uppercase tracking-widest text-muted">Location</dt><dd>{person.location}</dd></div>
+      </dl>
+    </div>
+
+    <form id="inquiry-form" class="md:col-span-3" novalidate>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <label class="text-sm font-medium">Name<input name="name" required autocomplete="name" class={field} /></label>
+        <label class="text-sm font-medium">Email<input name="email" type="email" required autocomplete="email" class={field} /></label>
+        <label class="text-sm font-medium">Inquiry type
+          <select name="type" required class={field}>
+            <option value="">Select…</option>
+            {inquiryTypes.map((t) => <option value={t.value}>{t.label}</option>)}
+          </select>
+        </label>
+        <label class="text-sm font-medium">Organization <span class="font-normal text-muted">(optional)</span><input name="organization" autocomplete="organization" class={field} /></label>
+      </div>
+      <label class="mt-5 block text-sm font-medium">Message<textarea name="message" rows="5" required class={field}></textarea></label>
+      <div class="absolute -left-[9999px]" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+      <div class="mt-6 flex items-center gap-4">
+        <button type="submit" class="bg-accent px-6 py-3 text-sm font-medium text-white hover:bg-ink disabled:opacity-60">Send inquiry</button>
+        <p id="form-status" role="status" aria-live="polite" class="text-sm"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#inquiry-form');
+  const status = document.querySelector<HTMLParagraphElement>('#form-status');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!status) return;
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    button.disabled = true;
+    status.textContent = 'Sending…';
+    status.className = 'text-sm text-muted';
+    try {
+      const res = await fetch('/api/inquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      const body = (await res.json()) as { ok?: boolean; error?: string };
+      if (!res.ok) throw new Error(body.error ?? 'Could not send.');
+      form.reset();
+      status.textContent = 'Thank you. I will reply by email.';
+      status.className = 'text-sm text-accent';
+    } catch (err) {
+      status.textContent = err instanceof Error ? err.message : 'Could not send.';
+      status.className = 'text-sm text-red-700';
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
