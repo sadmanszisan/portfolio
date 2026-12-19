@@ -22,7 +22,7 @@ export const filters: FilterOption[] = [
 export const capabilities: CapabilityGroup[] = [
   {
     title: 'Full-stack and edge engineering',
-    items: ['Astro', 'TypeScript', 'Tailwind CSS', 'Turso (libSQL)', 'PostgreSQL', 'Vercel', 'Cloudflare'],
+    items: ['Astro', 'TypeScript', 'Tailwind CSS', 'Turso (libSQL)', 'Vercel', 'Cloudflare'],
   },
   {
     title: 'AI-assisted delivery',
@@ -60,7 +60,7 @@ export const timeline: TimelineEntry[] = [
   },
   {
     period: 'Ongoing',
-    role: 'Founder',
+    role: 'Founding Partner',
     organisation: 'Capital de Venture',
     detail: 'Venture capital firm with its own web presence, fund governance and limited-partner agreements.',
   },
