@@ -1,0 +1,26 @@
+---
+import SectionHead from './SectionHead.astro';
+import { timeline } from '../data/site';
+---
+
+<section id="track-record" aria-labelledby="track-title" class="border-b border-line py-20 md:py-28">
+  <div class="shell grid gap-10 md:grid-cols-12 md:gap-8">
+    <div class="md:col-span-3">
+      <SectionHead id="track-title" title="Leadership and track record" />
+    </div>
+    <ol class="md:col-span-9">
+      {
+        timeline.map((t) => (
+          <li class="grid gap-2 border-t border-line py-7 md:grid-cols-9 md:gap-8" data-reveal>
+            <p class="meta md:col-span-2">{t.period}</p>
+            <div class="md:col-span-4">
+              <h3 class="font-medium">{t.role}</h3>
+              <p class="text-mute">{t.organisation}</p>
+            </div>
+            <p class="max-w-md text-mute md:col-span-3">{t.detail}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,70 @@
+---
+import SectionHead from './SectionHead.astro';
+import ProjectRow from './ProjectRow.astro';
+import SlotRow from './SlotRow.astro';
+import { projects, upcoming } from '../data/projects';
+import { filters } from '../data/site';
+---
+
+<section id="work" aria-labelledby="work-title" class="border-b border-line py-20 md:py-28">
+  <div class="shell grid gap-10 md:grid-cols-12 md:gap-8">
+    <div class="md:col-span-3">
+      <SectionHead
+        id="work-title"
+        title="Selected full-stack and applied AI work"
+        intro="Production builds, platforms and prototypes, with the architecture decisions behind each."
+      />
+    </div>
+
+    <div class="md:col-span-9">
+      <div role="group" aria-label="Filter builds" class="mb-8 flex flex-wrap gap-2" data-reveal>
+        {
+          filters.map((f, i) => (
+            <button
+              type="button"
+              class="filter-btn tag cursor-pointer transition-colors hover:border-line-strong hover:text-ink aria-pressed:border-accent aria-pressed:text-accent"
+              data-filter={f.id}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+            >
+              {f.label}
+            </button>
+          ))
+        }
+      </div>
+      <p class="sr-only" role="status" aria-live="polite" id="filter-status"></p>
+
+      <div id="project-list">
+        {projects.map((p) => <ProjectRow project={p} />)}
+      </div>
+
+      <div class="mt-16">
+        <h3 class="text-lg font-medium tracking-tight" data-reveal>Future builds archive</h3>
+        <div class="mt-6">
+          {upcoming.map((s) => <SlotRow item={s} />)}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-btn'));
+  const rows = Array.from(document.querySelectorAll<HTMLElement>('#project-list .project'));
+  const status = document.querySelector<HTMLElement>('#filter-status');
+
+  function apply(id: string) {
+    let shown = 0;
+    for (const row of rows) {
+      const match = id === 'all' || (row.dataset.categories ?? '').split(' ').includes(id);
+      row.hidden = !match;
+      if (match) {
+        shown += 1;
+        row.classList.add('is-visible');
+      }
+    }
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.filter === id));
+    if (status) status.textContent = `Showing ${shown} ${shown === 1 ? 'build' : 'builds'}`;
+  }
+
+  for (const b of buttons) b.addEventListener('click', () => apply(b.dataset.filter ?? 'all'));
+</script>

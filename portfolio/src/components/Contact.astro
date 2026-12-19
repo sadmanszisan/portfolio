@@ -1,0 +1,230 @@
+---
+import SectionHead from './SectionHead.astro';
+import { site } from '../data/site';
+
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+const accessKey = import.meta.env.PUBLIC_FORM_ACCESS_KEY ?? '';
+
+const scopes = [
+  'Full-stack website build',
+  'Web application or platform',
+  'Healthcare systems',
+  'Engineering role',
+  'Collaboration or partnership',
+  'Something else',
+];
+const budgets = ['Not sure yet', 'Under $1,000', '$1,000 to $3,000', '$3,000 to $10,000', 'Over $10,000'];
+const timelines = ['As soon as possible', 'Within 1 to 3 months', 'More than 3 months', 'Flexible'];
+---
+
+<section id="contact" aria-labelledby="contact-title" class="py-20 md:py-28">
+  <div class="shell grid gap-12 md:grid-cols-12 md:gap-8">
+    <div class="md:col-span-3">
+      <SectionHead id="contact-title" title="Contact" intro="Tell me what you are building. I reply to every serious enquiry." />
+    </div>
+
+    <div class="grid gap-14 md:col-span-9 lg:grid-cols-5 lg:gap-12">
+      <div class="lg:col-span-2" data-reveal>
+        <dl class="space-y-8">
+          <div>
+            <dt class="meta">Email</dt>
+            <dd class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <a href={`mailto:${site.email}`} class="text-link break-all text-lg">{site.email}</a>
+              <button type="button" class="tag cursor-pointer transition-colors hover:border-line-strong hover:text-ink" data-copy={site.email}>
+                Copy email
+              </button>
+            </dd>
+            <p class="sr-only" role="status" aria-live="polite" id="copy-status"></p>
+          </div>
+          <div>
+            <dt class="meta">LinkedIn</dt>
+            <dd class="mt-2">
+              <a href={site.linkedin} class="text-link" target="_blank" rel="noopener noreferrer">
+                linkedin.com/in/sadmanszisan<span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <form
+        id="contact-form"
+        class="grid gap-6 lg:col-span-3"
+        method="post"
+        novalidate
+        data-endpoint={endpoint}
+        data-access-key={accessKey}
+        data-email={site.email}
+        data-reveal
+        style="--d: 80ms"
+      >
+        <div class="grid gap-6 sm:grid-cols-2">
+          <div>
+            <label for="f-name" class="mb-2 block text-sm">Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required class="field" aria-describedby="e-name" />
+            <p id="e-name" class="mt-1.5 min-h-5 text-sm text-[#d98a7a]" data-error></p>
+          </div>
+          <div>
+            <label for="f-email" class="mb-2 block text-sm">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required class="field" aria-describedby="e-email" />
+            <p id="e-email" class="mt-1.5 min-h-5 text-sm text-[#d98a7a]" data-error></p>
+          </div>
+        </div>
+
+        <div>
+          <label for="f-scope" class="mb-2 block text-sm">Project scope</label>
+          <select id="f-scope" name="scope" required class="field" aria-describedby="e-scope">
+            <option value="" selected disabled>Select a scope</option>
+            {scopes.map((s) => <option value={s}>{s}</option>)}
+          </select>
+          <p id="e-scope" class="mt-1.5 min-h-5 text-sm text-[#d98a7a]" data-error></p>
+        </div>
+
+        <div class="grid gap-6 sm:grid-cols-2">
+          <div>
+            <label for="f-budget" class="mb-2 block text-sm">Budget</label>
+            <select id="f-budget" name="budget" class="field">
+              {budgets.map((b) => <option value={b}>{b}</option>)}
+            </select>
+          </div>
+          <div>
+            <label for="f-timeline" class="mb-2 block text-sm">Timeline</label>
+            <select id="f-timeline" name="timeline" class="field">
+              {timelines.map((t) => <option value={t}>{t}</option>)}
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="f-message" class="mb-2 block text-sm">Message</label>
+          <textarea id="f-message" name="message" rows="6" required minlength="20" class="field" aria-describedby="e-message"></textarea>
+          <p id="e-message" class="mt-1.5 min-h-5 text-sm text-[#d98a7a]" data-error></p>
+        </div>
+
+        <!-- Honeypot: real visitors never see or fill this. -->
+        <div class="absolute -left-[9999px]" aria-hidden="true">
+          <label for="f-company">Company</label>
+          <input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <button type="submit" class="btn btn-primary" id="submit-btn">Send message</button>
+          <p id="form-status" role="status" aria-live="polite" class="text-sm text-mute"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Copy email
+  const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy]');
+  const copyStatus = document.querySelector<HTMLElement>('#copy-status');
+  copyBtn?.addEventListener('click', async () => {
+    const value = copyBtn.dataset.copy ?? '';
+    const original = copyBtn.textContent;
+    try {
+      await navigator.clipboard.writeText(value);
+      copyBtn.textContent = 'Copied';
+      if (copyStatus) copyStatus.textContent = 'Email address copied to clipboard';
+    } catch {
+      copyBtn.textContent = 'Press Ctrl+C';
+      if (copyStatus) copyStatus.textContent = 'Copy failed. Select the address and copy it manually.';
+    }
+    setTimeout(() => (copyBtn.textContent = original), 2200);
+  });
+
+  // Contact form
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+  if (form) {
+    const statusEl = form.querySelector<HTMLElement>('#form-status')!;
+    const submitBtn = form.querySelector<HTMLButtonElement>('#submit-btn')!;
+    const endpoint = form.dataset.endpoint ?? '';
+    const accessKey = form.dataset.accessKey ?? '';
+    const to = form.dataset.email ?? '';
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    type FieldName = 'name' | 'email' | 'scope' | 'message';
+    const fieldEl = (n: FieldName) => form.elements.namedItem(n) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+
+    function setError(n: FieldName, msg: string) {
+      const el = fieldEl(n);
+      const out = form!.querySelector<HTMLElement>(`#e-${n}`);
+      if (out) out.textContent = msg;
+      if (msg) el.setAttribute('aria-invalid', 'true');
+      else el.removeAttribute('aria-invalid');
+    }
+
+    function validate(): FieldName | null {
+      const v = (n: FieldName) => fieldEl(n).value.trim();
+      const errors: Partial<Record<FieldName, string>> = {};
+      if (v('name').length < 2) errors.name = 'Enter your name.';
+      if (!emailPattern.test(v('email'))) errors.email = 'Enter a valid email address, like name@company.com.';
+      if (!v('scope')) errors.scope = 'Choose the closest project scope.';
+      if (v('message').length < 20) errors.message = 'Write at least 20 characters so I can understand the project.';
+      const order: FieldName[] = ['name', 'email', 'scope', 'message'];
+      let first: FieldName | null = null;
+      for (const n of order) {
+        setError(n, errors[n] ?? '');
+        if (errors[n] && !first) first = n;
+      }
+      return first;
+    }
+
+    for (const n of ['name', 'email', 'scope', 'message'] as FieldName[]) {
+      fieldEl(n).addEventListener('input', () => setError(n, ''));
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusEl.textContent = '';
+      const firstInvalid = validate();
+      if (firstInvalid) {
+        fieldEl(firstInvalid).focus();
+        statusEl.textContent = 'Fix the highlighted fields and send again.';
+        return;
+      }
+
+      const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      if (data.company) {
+        statusEl.textContent = 'Thanks. Your message was sent.';
+        form.reset();
+        return;
+      }
+      delete data.company;
+      const subject = `Project enquiry from ${data.name}: ${data.scope}`;
+
+      if (!endpoint) {
+        const body = [
+          `Name: ${data.name}`,
+          `Email: ${data.email}`,
+          `Scope: ${data.scope}`,
+          `Budget: ${data.budget}`,
+          `Timeline: ${data.timeline}`,
+          '',
+          data.message,
+        ].join('\n');
+        statusEl.textContent = 'Opening your email app with the message ready to send.';
+        window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        return;
+      }
+
+      submitBtn.disabled = true;
+      statusEl.textContent = 'Sending…';
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ ...data, subject, ...(accessKey ? { access_key: accessKey } : {}) }),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        statusEl.textContent = 'Thanks. Your message was sent, and I will reply by email.';
+        form.reset();
+      } catch {
+        statusEl.textContent = `The message did not send. Your text is still here. Try again, or email ${to} directly.`;
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  }
+</script>

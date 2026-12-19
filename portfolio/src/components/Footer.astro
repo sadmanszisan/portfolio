@@ -1,0 +1,11 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line py-8">
+  <div class="shell flex flex-wrap items-center justify-between gap-4">
+    <p class="meta">&copy; {year} {site.name}</p>
+    <p class="meta">Built with Astro, Tailwind CSS and TypeScript</p>
+  </div>
+</footer>

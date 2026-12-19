@@ -1,0 +1,26 @@
+---
+import SectionHead from './SectionHead.astro';
+import { capabilities } from '../data/site';
+---
+
+<section id="stack" aria-labelledby="stack-title" class="border-b border-line py-20 md:py-28">
+  <div class="shell grid gap-10 md:grid-cols-12 md:gap-8">
+    <div class="md:col-span-3">
+      <SectionHead id="stack-title" title="Capabilities and stack" />
+    </div>
+    <div class="grid gap-10 md:col-span-9 md:grid-cols-3 md:gap-8">
+      {
+        capabilities.map((group, i) => (
+          <div class="border-t border-line pt-5" data-reveal style={`--d: ${i * 80}ms`}>
+            <h3 class="font-medium">{group.title}</h3>
+            <ul class="mt-5 space-y-2.5 text-mute">
+              {group.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
