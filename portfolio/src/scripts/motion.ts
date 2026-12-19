@@ -133,17 +133,3 @@ if (finePointer && !reduce) {
     });
   }
 }
-
-/* 8. Count-up for numeric stats. The final value is already in the HTML. */
-document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
-  const end = Number(el.dataset.count);
-  if (reduce || !end) return;
-  const begin = performance.now() + 900;
-  el.textContent = '0';
-  const step = (now: number) => {
-    const t = Math.min(Math.max((now - begin) / 1300, 0), 1);
-    el.textContent = String(Math.round(end * (1 - Math.pow(1 - t, 3))));
-    if (t < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-});

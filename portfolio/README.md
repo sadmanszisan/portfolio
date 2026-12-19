@@ -6,7 +6,7 @@ Astro 5, Tailwind CSS 4 and TypeScript. Fully static output, so it deploys on Ve
 src/
   data/        types.ts, site.ts (copy, stack, timeline), projects.ts (case studies)
   layouts/     BaseLayout.astro (SEO, Open Graph, JSON-LD, reveal script)
-  components/  Hero, Work, ProjectRow, SlotRow, Capabilities, Leadership, Contact, Footer
+  components/  Hero, Marquee, Work, ProjectRow, Capabilities, Leadership, Contact, Footer
   pages/       index.astro, 404.astro
   styles/      global.css (design tokens in @theme)
 public/        favicon.svg, og-image.png, images/ (put portrait.jpg here)
@@ -29,9 +29,8 @@ Your photo is already in place at `public/images/portrait.jpg` (cropped to 4:5, 
 
 Everything lives in `src/data/projects.ts`.
 
-- **Add a live URL:** push `{ label, href }` into the project's `links` array. For Gangchil, also delete `urlPending: true`, which removes the "Live URL pending" line.
+- **Add or change a live URL:** edit the project's `links` array (`{ label, href }`).
 - **Add a build:** append an object to `projects`. Set `categories` to `client`, `platform` or `prototype` so the filter picks it up.
-- **Use a reserved slot:** move an entry from `upcoming` into `projects` and delete it from `upcoming`.
 
 ## Connect the contact form
 
@@ -60,7 +59,6 @@ Some architecture notes and stack tags were written from what was known about ea
 - **Axion Healthcare Technologies and Apex Dental:** the stack tags and hosting details.
 - **Axion Referral & Architecture Network:** the "shared data model" note.
 - **Leadership timeline:** periods for SkillForge Arena and Capital de Venture are listed as "Ongoing". Replace with start dates if you want them shown.
-- **Hero stat:** "6 shipped or prototyped" counts the entries in `projects.ts` automatically.
 
 ## Design tokens
 
@@ -69,7 +67,7 @@ Colours and fonts are defined once in `src/styles/global.css` under `@theme` (`-
 ## Motion
 
 - **Smooth scrolling:** inertial scroll through Lenis, with anchor links that glide and offset for the header.
-- **Hero intro:** headline words rise out of masks in sequence, the portrait is revealed by a curtain with a slow settle, and the build count ticks up.
+- **Hero intro:** headline words rise out of masks in sequence, the portrait is revealed by a curtain with a slow settle, .
 - **While scrolling:** a progress hairline under the header, a header that hides on scroll down and returns on scroll up, section highlighting in the nav, hairlines that draw in as rows arrive, and a gentle portrait drift.
 - **Pointer (mouse devices only):** the portrait shifts slightly with the cursor, the main buttons are magnetic, and hovering a project row dims the others and draws an accent line.
 - **Filters:** changing a filter restarts a staggered entrance on the visible builds.

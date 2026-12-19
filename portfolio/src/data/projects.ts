@@ -1,8 +1,8 @@
-import type { Project, UpcomingSlot } from './types';
+import type { Project } from './types';
 
 /**
  * Case-study index. Order here is display order.
- * To add a live URL, push to `links` and remove `urlPending`.
+ * To add or change a live URL, edit the project's `links` array.
  */
 export const projects: Project[] = [
   {
@@ -47,14 +47,11 @@ export const projects: Project[] = [
       'A dental clinic website built as a reusable base, then tailored per clinic for outreach conversations.',
     architecture: [
       'One codebase themed per clinic: name, imagery and service copy change, structure stays.',
-      'Dual deployment on Vercel and a Cloudflare Worker to compare delivery on both edges.',
+      'Deployed on Vercel with preview builds for every change.',
       'Appointment and contact sections designed for a clinic receptionist, not a developer.',
     ],
-    stack: ['Astro', 'TypeScript', 'Tailwind CSS', 'Vercel', 'Cloudflare Workers'],
-    links: [
-      { label: 'Vercel deployment', href: 'https://apexdental-nu.vercel.app' },
-      { label: 'Cloudflare deployment', href: 'https://apexdental.sadmansakibzisan.workers.dev' },
-    ],
+    stack: ['Astro', 'TypeScript', 'Tailwind CSS', 'Vercel'],
+    links: [{ label: 'apexdental-nu.vercel.app', href: 'https://apexdental-nu.vercel.app' }],
   },
   {
     slug: 'capital-de-venture',
@@ -83,8 +80,7 @@ export const projects: Project[] = [
       'Fields have labelled errors and a honeypot for spam, and a failed send keeps the visitor\u2019s message in the form.',
     ],
     stack: ['Astro', 'TypeScript', 'Tailwind CSS'],
-    links: [],
-    urlPending: true,
+    links: [{ label: 'gangchill.vercel.app', href: 'https://gangchill.vercel.app/' }],
   },
   {
     slug: 'axion-referral-network',
@@ -100,28 +96,6 @@ export const projects: Project[] = [
       'Shared data model across modules so a referral, a vehicle and a vacancy can reference the same facility.',
     ],
     stack: ['Astro', 'TypeScript', 'Tailwind CSS'],
-    links: [],
-  },
-];
-
-/** Future Builds Archive: two reserved slots using the same layout grammar. */
-export const upcoming: UpcomingSlot[] = [
-  {
-    slot: 'Slot A',
-    title: 'Next build',
-    summary: 'Reserved for the next full-stack engagement.',
-    notes: [
-      'Scope, stack and architecture notes are published here at launch.',
-      'Follows the same case-study format as the builds above.',
-    ],
-  },
-  {
-    slot: 'Slot B',
-    title: 'Following build',
-    summary: 'Reserved for the engagement after that.',
-    notes: [
-      'Scope, stack and architecture notes are published here at launch.',
-      'Follows the same case-study format as the builds above.',
-    ],
+    links: [{ label: 'axionrefferal.vercel.app', href: 'https://axionrefferal.vercel.app' }],
   },
 ];

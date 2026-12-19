@@ -1,6 +1,5 @@
 ---
 import { site } from '../data/site';
-import { projects } from '../data/projects';
 
 const headline = ['Full-stack', 'web', 'architecture,', 'built', 'on', 'the', 'edge.'];
 ---
@@ -40,7 +39,7 @@ const headline = ['Full-stack', 'web', 'architecture,', 'built', 'on', 'the', 'e
         </div>
       </div>
 
-      <dl class="grid grid-cols-1 gap-6 border-t border-line pt-6 sm:grid-cols-3" data-reveal style="--d: 800ms">
+      <dl class="grid grid-cols-1 gap-6 border-t border-line pt-6 sm:grid-cols-2" data-reveal style="--d: 800ms">
         <div>
           <dt class="meta">Founder and CEO</dt>
           <dd class="mt-1">Axion Healthcare Technologies</dd>
@@ -48,12 +47,6 @@ const headline = ['Full-stack', 'web', 'architecture,', 'built', 'on', 'the', 'e
         <div>
           <dt class="meta">Executive Director</dt>
           <dd class="mt-1">SkillForge Arena</dd>
-        </div>
-        <div>
-          <dt class="meta">Builds indexed below</dt>
-          <dd class="mt-1 tabular-nums">
-            <span data-count={projects.length}>{projects.length}</span> shipped or prototyped
-          </dd>
         </div>
       </dl>
     </div>
@@ -79,10 +72,6 @@ const headline = ['Full-stack', 'web', 'architecture,', 'built', 'on', 'the', 'e
           <div class="curtain" aria-hidden="true"></div>
         </div>
       </div>
-      <figcaption class="meta mt-3 flex flex-wrap justify-between gap-x-4">
-        <span>{site.name}</span>
-        <span>Founder and CEO, Axion</span>
-      </figcaption>
     </figure>
   </div>
 </section>

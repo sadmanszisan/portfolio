@@ -18,15 +18,6 @@ export interface Project {
   architecture: string[];
   stack: string[];
   links: ProjectLink[];
-  /** Renders a "live URL pending" slot. Remove once `links` has the live address. */
-  urlPending?: boolean;
-}
-
-export interface UpcomingSlot {
-  slot: string;
-  title: string;
-  summary: string;
-  notes: string[];
 }
 
 export interface CapabilityGroup {
