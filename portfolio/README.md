@@ -21,12 +21,9 @@ npm run check      # type-check
 npm run build      # outputs ./dist
 ```
 
-## Swap the portrait
+## Portrait
 
-1. Drop your photo at `public/images/portrait.jpg` (4:5 portrait crop, around 800 x 1000, under 200 KB).
-2. That is it. The frame locks to a 4:5 ratio. If the file is missing or fails to load, the image is removed and an "SZ" monogram shows instead, so there is never a broken-image icon.
-
-To use a different filename or format, change `portrait` in `src/data/site.ts`.
+Your photo is already in place at `public/images/portrait.jpg` (cropped to 4:5, 960 x 1200). To replace it, drop a new file with the same name. If the file is missing or fails to load, an "SZ" monogram shows instead. To use a different filename, change `portrait` in `src/data/site.ts`. `public/og-image.png` (the link-preview card) uses the same photo.
 
 ## Add or edit projects and live URLs
 
@@ -69,4 +66,13 @@ Some architecture notes and stack tags were written from what was known about ea
 
 Colours and fonts are defined once in `src/styles/global.css` under `@theme` (`--color-bg`, `--color-ink`, `--color-mute`, `--color-line`, `--color-accent`). Fonts are self-hosted through Fontsource (Schibsted Grotesk and Geist Mono), so there are no third-party font requests.
 
-Motion is limited to a short fade and rise on scroll plus button and link hover states, all using opacity and transform. Everything is disabled under `prefers-reduced-motion`, and content is fully visible if JavaScript is off.
+## Motion
+
+- **Smooth scrolling:** inertial scroll through Lenis, with anchor links that glide and offset for the header.
+- **Hero intro:** headline words rise out of masks in sequence, the portrait is revealed by a curtain with a slow settle, and the build count ticks up.
+- **While scrolling:** a progress hairline under the header, a header that hides on scroll down and returns on scroll up, section highlighting in the nav, hairlines that draw in as rows arrive, and a gentle portrait drift.
+- **Pointer (mouse devices only):** the portrait shifts slightly with the cursor, the main buttons are magnetic, and hovering a project row dims the others and draws an accent line.
+- **Filters:** changing a filter restarts a staggered entrance on the visible builds.
+- **Stack marquee:** a slow ticker that pauses on hover.
+
+Everything uses opacity and transform. Under `prefers-reduced-motion` the page is static: no smooth scrolling, no intro, no marquee movement, all content visible. With JavaScript off, all content is also visible. Motion code lives in `src/scripts/motion.ts` and the styles in `src/styles/global.css`.

@@ -20,11 +20,6 @@
     color-scheme: dark;
     -webkit-text-size-adjust: 100%;
   }
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
-  }
   body {
     font-family: var(--font-sans);
     font-size: 1rem;
@@ -95,7 +90,8 @@
     padding: 0.75rem 1.4rem;
     border: 1px solid var(--color-ink);
     font-weight: 500;
-    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    transition: transform 0.25s ease, translate 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.2s ease,
+      color 0.2s ease, border-color 0.2s ease;
   }
   .btn-primary {
     background: var(--color-ink);
@@ -173,5 +169,288 @@
   }
   * {
     scroll-behavior: auto !important;
+  }
+}
+
+
+/* ---------- Smooth scroll (Lenis) ---------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.site-header.is-hidden {
+  transform: translate3d(0, -101%, 0);
+}
+.progress-bar {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 1px;
+  width: 100%;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 1px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.nav-link:hover::after,
+.nav-link[aria-current='true']::after {
+  transform: scaleX(1);
+}
+.nav-link[aria-current='true'] {
+  color: var(--color-ink);
+}
+
+/* ---------- Hero intro ---------- */
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-block: 0.08em;
+  margin-block: -0.08em;
+}
+.word-in {
+  display: inline-block;
+}
+.js .word-in {
+  transform: translate3d(0, 112%, 0);
+}
+.js.is-ready .word-in {
+  transform: none;
+  transition: transform 1.05s cubic-bezier(0.19, 1, 0.22, 1) calc(var(--i) * 70ms + 150ms);
+}
+
+.curtain {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg);
+  transform-origin: top;
+}
+.js .curtain {
+  display: block;
+}
+.js.is-ready .curtain {
+  transform: scaleY(0);
+  transition: transform 1.25s cubic-bezier(0.77, 0, 0.18, 1) 0.3s;
+}
+.js .portrait-frame img {
+  transform: scale(1.22);
+}
+.js.is-ready .portrait-frame img {
+  transform: none;
+  transition: transform 2s cubic-bezier(0.19, 1, 0.22, 1) 0.3s;
+}
+.ptr {
+  transform: translate3d(calc(var(--px, 0) * -1.1%), calc(var(--py, 0) * -1.1%), 0);
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-accent);
+  animation: pulse 2.6s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+    transform: scale(0.75);
+  }
+}
+
+/* Scroll-linked portrait drift, where the browser supports it. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .parallax {
+      animation: drift linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100vh;
+    }
+    @keyframes drift {
+      to {
+        transform: translate3d(0, 56px, 0);
+      }
+    }
+  }
+}
+
+/* ---------- Marquee ---------- */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 44s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-group {
+  display: flex;
+  flex-shrink: 0;
+}
+.marquee-group li {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  padding-right: 3rem;
+  white-space: nowrap;
+}
+.marquee-group li::after {
+  content: '';
+  width: 1px;
+  height: 0.9em;
+  background: var(--color-line-strong);
+}
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ---------- Drawn hairlines and row interaction ---------- */
+.rule {
+  position: relative;
+}
+.rule::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: var(--color-line);
+  transform-origin: left;
+}
+.js .rule[data-reveal]::before {
+  transform: scaleX(0);
+  transition: transform 1.2s cubic-bezier(0.77, 0, 0.18, 1) var(--d, 0ms);
+}
+.js .rule[data-reveal].is-visible::before {
+  transform: scaleX(1);
+}
+
+.project::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.project > * {
+  transition: opacity 0.35s ease;
+}
+.project h3 {
+  transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1), color 0.3s ease;
+}
+@media (hover: hover) {
+  .project:hover::after {
+    transform: scaleX(1);
+  }
+  .project:hover h3 {
+    transform: translate3d(10px, 0, 0);
+  }
+  #project-list:has(.project:hover) .project:not(:hover) > * {
+    opacity: 0.38;
+  }
+}
+
+.refilter {
+  animation: rise 0.7s cubic-bezier(0.19, 1, 0.22, 1) var(--rd, 0ms) both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+}
+
+.cap-list li {
+  transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1), color 0.3s ease;
+}
+.cap-list li:hover {
+  transform: translate3d(8px, 0, 0);
+  color: var(--color-ink);
+}
+.timeline-row h3 {
+  transition: color 0.3s ease;
+}
+.timeline-row:hover h3 {
+  color: var(--color-accent);
+}
+
+/* ---------- Reduced motion: everything visible and still ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .js .word-in,
+  .js.is-ready .word-in,
+  .js .portrait-frame img,
+  .js.is-ready .portrait-frame img,
+  .ptr {
+    transform: none;
+    transition: none;
+  }
+  .curtain,
+  .js .curtain {
+    display: none;
+  }
+  .js .rule[data-reveal]::before {
+    transform: none;
+    transition: none;
+  }
+  .marquee-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+    row-gap: 0.75rem;
+  }
+  .marquee-group[aria-hidden='true'] {
+    display: none;
+  }
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .pulse-dot,
+  .refilter {
+    animation: none;
+  }
+  .site-header,
+  .site-header.is-hidden {
+    transition: none;
+    transform: none;
+  }
+  .project:hover h3,
+  .cap-list li:hover {
+    transform: none;
   }
 }

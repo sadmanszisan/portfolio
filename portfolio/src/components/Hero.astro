@@ -1,33 +1,46 @@
 ---
 import { site } from '../data/site';
 import { projects } from '../data/projects';
+
+const headline = ['Full-stack', 'web', 'architecture,', 'built', 'on', 'the', 'edge.'];
 ---
 
-<section id="top" aria-labelledby="hero-title" class="border-b border-line">
-  <div class="shell grid gap-14 pb-20 pt-14 md:grid-cols-12 md:gap-10 md:pb-28 md:pt-24">
+<section id="top" aria-labelledby="hero-title" class="relative border-b border-line">
+  <div class="shell grid gap-14 pb-20 pt-14 md:grid-cols-12 md:gap-10 md:pb-24 md:pt-24">
     <div class="flex flex-col justify-between gap-14 md:col-span-7 lg:col-span-8">
       <div>
-        <p class="meta" data-reveal>{site.name}, {site.role.toLowerCase()}</p>
+        <p class="meta flex items-center gap-3" data-reveal>
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Open to select projects and roles</span>
+        </p>
         <h1
           id="hero-title"
-          class="mt-8 max-w-[15ch] text-[clamp(2.75rem,8vw,6rem)] font-medium leading-[0.96] tracking-[-0.035em]"
-          data-reveal
-          style="--d: 70ms"
+          class="mt-8 max-w-[14ch] text-[clamp(3rem,8.6vw,6.75rem)] font-medium leading-[0.94] tracking-[-0.04em]"
         >
-          Full-stack web architecture, built on the edge.
+          {
+            headline.map((w, i) => (
+              <Fragment>
+                <span class="word">
+                  <span class="word-in" style={`--i:${i}`}>
+                    {w}
+                  </span>
+                </span>{' '}
+              </Fragment>
+            ))
+          }
         </h1>
-        <p class="mt-8 max-w-xl text-lg text-mute" data-reveal style="--d: 140ms">
+        <p class="mt-8 max-w-xl text-lg text-mute" data-reveal style="--d: 600ms">
           I design and ship typed, fast, accessible web systems in Astro and TypeScript for clinics, healthcare
           platforms and venture teams. Founder and CEO of Axion Healthcare Technologies, with AI built into how I
           deliver.
         </p>
-        <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4" data-reveal style="--d: 210ms">
-          <a href="#contact" class="btn btn-primary">Start a project</a>
+        <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4" data-reveal style="--d: 700ms">
+          <a href="#contact" class="btn btn-primary" data-magnetic>Start a project</a>
           <a href="#work" class="text-link">See selected builds</a>
         </div>
       </div>
 
-      <dl class="grid grid-cols-1 gap-6 border-t border-line pt-6 sm:grid-cols-3" data-reveal style="--d: 280ms">
+      <dl class="grid grid-cols-1 gap-6 border-t border-line pt-6 sm:grid-cols-3" data-reveal style="--d: 800ms">
         <div>
           <dt class="meta">Founder and CEO</dt>
           <dd class="mt-1">Axion Healthcare Technologies</dd>
@@ -38,28 +51,38 @@ import { projects } from '../data/projects';
         </div>
         <div>
           <dt class="meta">Builds indexed below</dt>
-          <dd class="mt-1">{projects.length} shipped or prototyped</dd>
+          <dd class="mt-1 tabular-nums">
+            <span data-count={projects.length}>{projects.length}</span> shipped or prototyped
+          </dd>
         </div>
       </dl>
     </div>
 
-    <figure class="md:col-span-5 lg:col-span-4" data-reveal style="--d: 120ms">
-      <div class="relative aspect-[4/5] w-full overflow-hidden border border-line bg-surface">
-        <div aria-hidden="true" class="absolute inset-0 grid place-items-center font-mono text-7xl text-line-strong">
-          SZ
+    <figure class="md:col-span-5 lg:col-span-4">
+      <div class="parallax">
+        <div class="portrait-frame relative aspect-[4/5] w-full overflow-hidden border border-line bg-black" data-pointer>
+          <div aria-hidden="true" class="absolute inset-0 grid place-items-center font-mono text-7xl text-line-strong">
+            SZ
+          </div>
+          <div class="ptr absolute -inset-[2%]">
+            <img
+              id="portrait"
+              src={site.portrait}
+              alt={`Portrait of ${site.name}, wearing glasses and a navy blazer`}
+              width="960"
+              height="1200"
+              fetchpriority="high"
+              decoding="async"
+              class="h-full w-full object-cover"
+            />
+          </div>
+          <div class="curtain" aria-hidden="true"></div>
         </div>
-        <img
-          id="portrait"
-          src={site.portrait}
-          alt={`Portrait of ${site.name}`}
-          width="800"
-          height="1000"
-          fetchpriority="high"
-          decoding="async"
-          class="absolute inset-0 h-full w-full object-cover"
-        />
       </div>
-      <figcaption class="meta mt-3">{site.name}</figcaption>
+      <figcaption class="meta mt-3 flex flex-wrap justify-between gap-x-4">
+        <span>{site.name}</span>
+        <span>Founder and CEO, Axion</span>
+      </figcaption>
     </figure>
   </div>
 </section>

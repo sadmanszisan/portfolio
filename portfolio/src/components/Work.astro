@@ -57,9 +57,13 @@ import { filters } from '../data/site';
     for (const row of rows) {
       const match = id === 'all' || (row.dataset.categories ?? '').split(' ').includes(id);
       row.hidden = !match;
+      row.classList.remove('refilter');
       if (match) {
-        shown += 1;
         row.classList.add('is-visible');
+        row.style.setProperty('--rd', `${shown * 70}ms`);
+        void row.offsetWidth; // restart the entrance animation
+        row.classList.add('refilter');
+        shown += 1;
       }
     }
     for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.filter === id));

@@ -11,9 +11,9 @@ import { capabilities } from '../data/site';
     <div class="grid gap-10 md:col-span-9 md:grid-cols-3 md:gap-8">
       {
         capabilities.map((group, i) => (
-          <div class="border-t border-line pt-5" data-reveal style={`--d: ${i * 80}ms`}>
+          <div class="rule pt-5" data-reveal style={`--d: ${i * 80}ms`}>
             <h3 class="font-medium">{group.title}</h3>
-            <ul class="mt-5 space-y-2.5 text-mute">
+            <ul class="cap-list mt-5 space-y-2.5 text-mute">
               {group.items.map((item) => (
                 <li>{item}</li>
               ))}

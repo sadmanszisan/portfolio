@@ -1,0 +1,15 @@
+---
+import { capabilities } from '../data/site';
+const items = [...capabilities[0].items, 'AI-assisted delivery'];
+---
+
+<div class="marquee border-b border-line py-5" role="region" aria-label="Core stack">
+  <div class="marquee-track font-mono text-sm text-mute">
+    <ul class="marquee-group">
+      {items.map((i) => <li>{i}</li>)}
+    </ul>
+    <ul class="marquee-group" aria-hidden="true">
+      {items.map((i) => <li>{i}</li>)}
+    </ul>
+  </div>
+</div>

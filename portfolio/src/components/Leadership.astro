@@ -11,7 +11,7 @@ import { timeline } from '../data/site';
     <ol class="md:col-span-9">
       {
         timeline.map((t) => (
-          <li class="grid gap-2 border-t border-line py-7 md:grid-cols-9 md:gap-8" data-reveal>
+          <li class="rule timeline-row grid gap-2 py-7 md:grid-cols-9 md:gap-8" data-reveal>
             <p class="meta md:col-span-2">{t.period}</p>
             <div class="md:col-span-4">
               <h3 class="font-medium">{t.role}</h3>
