@@ -1,13 +1,14 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-bg: #0a0b0d;
-  --color-surface: #101216;
-  --color-ink: #ecebe7;
-  --color-mute: #8b919b;
-  --color-line: rgb(255 255 255 / 0.09);
-  --color-line-strong: rgb(255 255 255 / 0.2);
-  --color-accent: #b9a979;
+  --color-bg: #0d0a07;
+  --color-surface: #15110c;
+  --color-ink: #f3e9d6;
+  --color-mute: #a09685;
+  --color-line: rgb(255 232 190 / 0.1);
+  --color-line-strong: rgb(255 232 190 / 0.22);
+  --color-accent: #e2a65a;
+  --color-accent-hi: #f3c688;
 
   --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
@@ -94,13 +95,14 @@
       color 0.2s ease, border-color 0.2s ease;
   }
   .btn-primary {
-    background: var(--color-ink);
-    color: var(--color-bg);
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #1b1209;
   }
   .btn-primary:hover {
     transform: translate3d(0, -2px, 0);
-    background: var(--color-accent);
-    border-color: var(--color-accent);
+    background: var(--color-accent-hi);
+    border-color: var(--color-accent-hi);
   }
   .btn-quiet {
     border-color: var(--color-line-strong);
@@ -191,6 +193,16 @@ html.lenis body {
 }
 .site-header.is-hidden {
   transform: translate3d(0, -101%, 0);
+}
+.mark {
+  width: 8px;
+  height: 8px;
+  background: var(--color-accent);
+  transform: rotate(45deg);
+  transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.site-header a:hover .mark {
+  transform: rotate(225deg);
 }
 .progress-bar {
   position: absolute;
@@ -300,6 +312,21 @@ html.lenis body {
   }
 }
 
+/* ---------- Portrait glow ---------- */
+.glow {
+  position: absolute;
+  inset: -12% -24%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgb(226 166 90 / 0.2), transparent);
+  animation: breathe 8s ease-in-out infinite;
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.55;
+  }
+}
+
 /* ---------- Marquee ---------- */
 .marquee {
   overflow: hidden;
@@ -311,7 +338,8 @@ html.lenis body {
   width: max-content;
   animation: marquee 44s linear infinite;
 }
-.marquee:hover .marquee-track {
+.marquee:hover .marquee-track,
+.marquee.is-offscreen .marquee-track {
   animation-play-state: paused;
 }
 .marquee-group {
@@ -402,11 +430,43 @@ html.lenis body {
   transform: translate3d(8px, 0, 0);
   color: var(--color-ink);
 }
-.timeline-row h3 {
+.timeline-row h4 {
   transition: color 0.3s ease;
 }
-.timeline-row:hover h3 {
+.timeline-row:hover h4 {
   color: var(--color-accent);
+}
+
+/* Hover spotlight on project rows (fine pointers only, set from motion.ts). */
+@property --spot {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+.project {
+  background-image: radial-gradient(
+    520px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(226 166 90 / calc(var(--spot) * 0.08)),
+    transparent 70%
+  );
+}
+.js .project[data-reveal] {
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms), --spot 0.5s ease;
+}
+
+.hl li {
+  position: relative;
+  padding-left: 1.5rem;
+}
+.hl li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.85em;
+  width: 0.75rem;
+  height: 1px;
+  background: var(--color-accent);
 }
 
 /* ---------- Reduced motion: everything visible and still ---------- */
@@ -441,8 +501,12 @@ html.lenis body {
     mask-image: none;
   }
   .pulse-dot,
+  .glow,
   .refilter {
     animation: none;
+  }
+  .project {
+    background-image: none;
   }
   .site-header,
   .site-header.is-hidden {

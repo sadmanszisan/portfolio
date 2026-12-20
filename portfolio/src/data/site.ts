@@ -5,7 +5,7 @@ export const site = {
   role: 'Full-stack web architect',
   title: 'Sadman Sakib Zisan | Full-stack web architect',
   description:
-    'Full-stack web architect building Astro, TypeScript and edge-deployed systems for healthcare, clinics and venture teams. Founder & CEO of Axion Healthcare Technologies.',
+    'Full-stack web architect building Astro, TypeScript and edge-deployed platforms for dental clinics, hospitals and healthcare providers. Founder & CEO of Axion Healthcare Technologies.',
   email: 'sadmansakibzisan@gmail.com',
   linkedin: 'https://www.linkedin.com/in/sadmanszisan',
   ogImage: '/og-image.png',
@@ -39,32 +39,65 @@ export const capabilities: CapabilityGroup[] = [
       'Requirements to architecture',
       'UI/UX and frontend design',
       'Healthcare workflow systems',
-      'Team and programme leadership',
-      'Engineering-trained systems thinking',
+      'Conversion-focused healthcare UX',
+      'Investment research and deal strategy',
+      'Programme and team leadership',
     ],
   },
 ];
 
 export const timeline: TimelineEntry[] = [
   {
+    group: 'Roles',
     period: 'Oct 2026 to present',
+    location: 'Dhaka, Bangladesh, remote',
     role: 'Founder and CEO',
     organisation: 'Axion Healthcare Technologies',
-    detail: 'Builds websites and the surrounding technology stack for healthcare organisations.',
+    detail:
+      'Leads full-stack software development, custom web architecture and digital infrastructure for dental clinics, hospitals and growing healthcare providers in local and international markets.',
+    highlights: [
+      'Edge-deployed web platforms and custom management systems, built for speed and security.',
+      'Conversion-focused UX that showcases clinical achievements, doctor credentials and online appointment workflows.',
+      'Flagship delivery: the official digital platform for Osmani Dental Aid, a practice with 33+ years of clinical heritage.',
+      'Cross-border growth initiatives and technical discovery with healthcare decision-makers.',
+    ],
   },
   {
-    period: 'Ongoing',
+    group: 'Roles',
+    period: 'Jul 2026 to present',
+    role: 'Founding Partner',
+    organisation: 'Capital de Venturé',
+    detail:
+      'Leads investment research, strategy and venture capital thesis development focused on early-stage innovation and private equity market dynamics.',
+    highlights: [
+      'Investment theses and structural frameworks for seed and early-stage capital deployment.',
+      'Analytical research on private equity mechanics, leveraged buyouts, fund governance and international venture structures, including European and Anglo-Saxon regulatory differences.',
+      'Operating model, unit economics and go-to-market assessment for early-stage ventures.',
+    ],
+  },
+  {
+    group: 'Roles',
+    period: 'Jun 2026 to present',
     role: 'Executive Director',
     organisation: 'SkillForge Arena',
-    detail: 'Leads the organisation and its volunteer team, including the SkillForge National Debate Championship.',
+    detail:
+      'Directs a commercial talent acceleration platform and skill-to-hire ecosystem that connects ambitious youth with corporate employers.',
+    highlights: [
+      'End-to-end programme architecture that pairs students with industry mentors for job-ready technical and business skills.',
+      'Direct recruitment partnerships with corporate employers to move trained candidates into industry roles.',
+      'Organisational structure, mentor onboarding, applied project execution and cohort performance tracking.',
+    ],
   },
   {
-    period: 'Ongoing',
-    role: 'Founding Partner',
-    organisation: 'Capital de Venture',
-    detail: 'Venture capital firm with its own web presence, fund governance and limited-partner agreements.',
+    group: 'Organizations',
+    period: 'Oct 2026',
+    role: 'International Press Delegate',
+    organisation: 'Bangladesh Youth Model United Nations (BYMUN) 2026',
+    detail:
+      'Represented Bangladesh Sangbad Sangstha at the National Parliament in Dhaka: covered committee sessions, drafted press releases and analysed policy debates.',
   },
   {
+    group: 'Education',
     period: 'Expected Apr 2028',
     role: 'B.Sc. in Civil Engineering (candidate)',
     organisation: 'Daffodil International University',

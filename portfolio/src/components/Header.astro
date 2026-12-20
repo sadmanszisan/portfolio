@@ -11,7 +11,9 @@ const links = [
 
 <header data-header class="site-header sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur-sm">
   <div class="shell flex min-h-14 flex-wrap items-center justify-between gap-x-8 gap-y-1 py-2">
-    <a href="#top" class="font-medium tracking-tight">{site.name}</a>
+    <a href="#top" class="flex items-center gap-2.5 font-medium tracking-tight">
+      <span class="mark" aria-hidden="true"></span>{site.name}
+    </a>
     <nav aria-label="Primary">
       <ul class="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm">
         {

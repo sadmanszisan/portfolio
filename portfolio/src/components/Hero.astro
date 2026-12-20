@@ -8,9 +8,12 @@ const headline = ['Full-stack', 'web', 'architecture,', 'built', 'on', 'the', 'e
   <div class="shell grid gap-14 pb-20 pt-14 md:grid-cols-12 md:gap-10 md:pb-24 md:pt-24">
     <div class="flex flex-col justify-between gap-14 md:col-span-7 lg:col-span-8">
       <div>
-        <p class="meta flex items-center gap-3" data-reveal>
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span>Open to select projects and roles</span>
+        <p class="meta flex flex-wrap items-center gap-x-4 gap-y-1" data-reveal>
+          <span class="flex items-center gap-3">
+            <span class="pulse-dot" aria-hidden="true"></span>Open to select projects and roles
+          </span>
+          <span class="hidden h-3 w-px bg-line-strong sm:block" aria-hidden="true"></span>
+          <span>Dhaka, Bangladesh, remote</span>
         </p>
         <h1
           id="hero-title"
@@ -20,7 +23,7 @@ const headline = ['Full-stack', 'web', 'architecture,', 'built', 'on', 'the', 'e
             headline.map((w, i) => (
               <Fragment>
                 <span class="word">
-                  <span class="word-in" style={`--i:${i}`}>
+                  <span class={`word-in${w === 'edge.' ? ' text-accent' : ''}`} style={`--i:${i}`}>
                     {w}
                   </span>
                 </span>{' '}
@@ -29,9 +32,9 @@ const headline = ['Full-stack', 'web', 'architecture,', 'built', 'on', 'the', 'e
           }
         </h1>
         <p class="mt-8 max-w-xl text-lg text-mute" data-reveal style="--d: 600ms">
-          I design and ship typed, fast, accessible web systems in Astro and TypeScript for clinics, healthcare
-          platforms and venture teams. Founder and CEO of Axion Healthcare Technologies, with AI built into how I
-          deliver.
+          I design and ship typed, fast, accessible web systems in Astro and TypeScript for dental clinics,
+          hospitals and growing healthcare providers. Founder and CEO of Axion Healthcare Technologies, with AI built
+          into how I deliver.
         </p>
         <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4" data-reveal style="--d: 700ms">
           <a href="#contact" class="btn btn-primary" data-magnetic>Start a project</a>
@@ -45,33 +48,41 @@ const headline = ['Full-stack', 'web', 'architecture,', 'built', 'on', 'the', 'e
           <dd class="mt-1">Axion Healthcare Technologies</dd>
         </div>
         <div>
-          <dt class="meta">Executive Director</dt>
-          <dd class="mt-1">SkillForge Arena</dd>
+          <dt class="meta">Founding Partner</dt>
+          <dd class="mt-1">Capital de Venturé</dd>
         </div>
         <div>
-          <dt class="meta">Founding Partner</dt>
-          <dd class="mt-1">Capital de Venture</dd>
+          <dt class="meta">Executive Director</dt>
+          <dd class="mt-1">SkillForge Arena</dd>
         </div>
       </dl>
     </div>
 
-    <figure class="md:col-span-5 lg:col-span-4">
+    <figure class="relative isolate md:col-span-5 lg:col-span-4">
+      <div class="glow" aria-hidden="true"></div>
       <div class="parallax">
         <div class="portrait-frame relative aspect-[4/5] w-full overflow-hidden border border-line bg-black" data-pointer>
           <div aria-hidden="true" class="absolute inset-0 grid place-items-center font-mono text-7xl text-line-strong">
             SZ
           </div>
           <div class="ptr absolute -inset-[2%]">
-            <img
-              id="portrait"
-              src={site.portrait}
-              alt={`Portrait of ${site.name}, wearing glasses and a navy blazer`}
-              width="960"
-              height="1200"
-              fetchpriority="high"
-              decoding="async"
-              class="h-full w-full object-cover"
-            />
+            <picture class="contents">
+              <source
+                type="image/webp"
+                srcset="/images/portrait-480.webp 480w, /images/portrait.webp 960w"
+                sizes="(min-width: 1024px) 400px, (min-width: 768px) 40vw, 92vw"
+              />
+              <img
+                id="portrait"
+                src={site.portrait}
+                alt={`Portrait of ${site.name}, wearing glasses and a navy blazer`}
+                width="960"
+                height="1200"
+                fetchpriority="high"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </picture>
           </div>
           <div class="curtain" aria-hidden="true"></div>
         </div>

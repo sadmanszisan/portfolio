@@ -12,15 +12,25 @@ if (document.fonts?.ready) {
   ready();
 }
 
-/* 2. Inertial smooth scrolling (off for reduced motion). */
+/* 2. Inertial smooth scrolling (off for reduced motion). The frame loop sleeps when idle. */
 let lenis: Lenis | null = null;
+let rafId = 0;
+let idle = 0;
+const loop = (time: number) => {
+  lenis?.raf(time);
+  idle = lenis?.isScrolling ? 0 : idle + 1;
+  rafId = idle > 45 ? 0 : requestAnimationFrame(loop);
+};
+const kick = () => {
+  idle = 0;
+  if (!rafId) rafId = requestAnimationFrame(loop);
+};
 if (!reduce) {
   lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.95 });
-  const loop = (time: number) => {
-    lenis?.raf(time);
-    requestAnimationFrame(loop);
-  };
-  requestAnimationFrame(loop);
+  for (const ev of ['wheel', 'touchstart', 'touchmove', 'keydown', 'pointerdown', 'scroll']) {
+    window.addEventListener(ev, kick, { passive: true });
+  }
+  kick();
 }
 
 /* 3. In-page anchors: smooth, offset for the sticky header, focus moved for keyboard users. */
@@ -31,7 +41,10 @@ document.addEventListener('click', (e) => {
   const target = document.querySelector<HTMLElement>(hash);
   if (!target) return;
   e.preventDefault();
-  if (lenis) lenis.scrollTo(target, { offset: hash === '#top' ? 0 : -56, duration: 1.3 });
+  if (lenis) {
+    lenis.scrollTo(target, { offset: hash === '#top' ? 0 : -56, duration: 1.3 });
+    kick();
+  }
   else target.scrollIntoView();
   history.pushState(null, '', hash);
   target.setAttribute('tabindex', '-1');
@@ -132,4 +145,23 @@ if (finePointer && !reduce) {
       frame.style.setProperty('--py', '0');
     });
   }
+}
+
+/* 8. Pause the marquee while it is off screen. */
+const marquee = document.querySelector<HTMLElement>('.marquee');
+if (marquee && 'IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => marquee.classList.toggle('is-offscreen', !entry.isIntersecting)).observe(marquee);
+}
+
+/* 9. Warm spotlight that follows the pointer over project rows. */
+if (finePointer && !reduce) {
+  document.querySelectorAll<HTMLElement>('.project').forEach((row) => {
+    row.addEventListener('pointerenter', () => row.style.setProperty('--spot', '1'));
+    row.addEventListener('pointerleave', () => row.style.setProperty('--spot', '0'));
+    row.addEventListener('pointermove', (e) => {
+      const r = row.getBoundingClientRect();
+      row.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      row.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+  });
 }

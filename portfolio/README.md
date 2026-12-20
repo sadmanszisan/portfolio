@@ -23,7 +23,7 @@ npm run build      # outputs ./dist
 
 ## Portrait
 
-Your photo is already in place at `public/images/portrait.jpg` (cropped to 4:5, 960 x 1200). To replace it, drop a new file with the same name. If the file is missing or fails to load, an "SZ" monogram shows instead. To use a different filename, change `portrait` in `src/data/site.ts`. `public/og-image.png` (the link-preview card) uses the same photo.
+Your photo is already in place as `public/images/portrait.jpg` (4:5, 960 x 1200) with WebP versions, `portrait.webp` and `portrait-480.webp`, that browsers load first for speed. To replace it, export a new 4:5 image to all three filenames (or delete the two `.webp` files and the page falls back to the JPG). If the file is missing or fails to load, an "SZ" monogram shows instead. To use a different filename, change `portrait` in `src/data/site.ts`. `public/og-image.png` (the link-preview card) uses the same photo.
 
 ## Add or edit projects and live URLs
 
@@ -55,14 +55,21 @@ Set `SITE_URL` (for example `https://yourdomain.com`) so canonical and Open Grap
 Some architecture notes and stack tags were written from what was known about each build and are not verified against the codebases. Read these and correct anything that does not match what shipped:
 
 - **Gangchil:** the Contact Us form notes and stack tags.
-- **Capital de Venture:** stack tags (currently `TypeScript`, `Vercel`) and the "back-end build-out" line.
+- **Capital de Venturé:** stack tags (currently `TypeScript`, `Vercel`) and the "back-end build-out" line.
 - **Axion Healthcare Technologies and Apex Dental:** the stack tags and hosting details.
 - **Axion Referral & Architecture Network:** the "shared data model" note.
-- **Leadership timeline:** periods for SkillForge Arena and Capital de Venture are listed as "Ongoing". Replace with start dates if you want them shown.
+- **Leadership timeline:** roles, dates and descriptions come from your LinkedIn screenshots (Axion Oct 2026, Capital de Venturé Jul 2026, SkillForge Arena Jun 2026, BYMUN Oct 2026). Edit them in `src/data/site.ts`.
+
+## Performance notes
+
+- Fully static, with a small script bundle (Lenis plus about 150 lines of motion code).
+- Portrait ships as WebP with responsive sizes, with the JPG as fallback, and the main font file is preloaded.
+- The smooth-scroll frame loop sleeps when you are not scrolling, and the marquee pauses when off screen.
+- Build output is plain HTML, CSS and JS, so Vercel and Cloudflare serve it straight from the edge cache.
 
 ## Design tokens
 
-Colours and fonts are defined once in `src/styles/global.css` under `@theme` (`--color-bg`, `--color-ink`, `--color-mute`, `--color-line`, `--color-accent`). Fonts are self-hosted through Fontsource (Schibsted Grotesk and Geist Mono), so there are no third-party font requests.
+Colours and fonts are defined once in `src/styles/global.css` under `@theme` (`--color-bg`, `--color-ink`, `--color-mute`, `--color-line`, `--color-accent`). Fonts are self-hosted through Fontsource (Schibsted Grotesk and Geist Mono). The butterscotch accent is `--color-accent` (with `--color-accent-hi` for hover); change those two values to retheme the whole site, so there are no third-party font requests.
 
 ## Motion
 

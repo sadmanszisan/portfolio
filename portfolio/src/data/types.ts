@@ -26,10 +26,13 @@ export interface CapabilityGroup {
 }
 
 export interface TimelineEntry {
+  group: 'Roles' | 'Organizations' | 'Education';
   period: string;
+  location?: string;
   role: string;
   organisation: string;
   detail: string;
+  highlights?: string[];
 }
 
 export interface FilterOption {

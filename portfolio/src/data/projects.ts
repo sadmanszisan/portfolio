@@ -8,14 +8,15 @@ export const projects: Project[] = [
   {
     slug: 'osmani-dental-aid',
     title: 'Osmani Dental Aid',
-    kind: 'Paid client production build',
+    kind: 'Flagship paid client build',
     status: 'Live',
     categories: ['client'],
     summary:
-      'Production website for Prof. Dr. Shibbir Ahmed Osmani, delivered as a paid engagement from structure to deployment.',
+      'The official digital platform for Osmani Dental Aid, a practice with 33+ years of clinical heritage, delivered as a paid engagement led with Prof. Dr. Shibbir Ahmed Osmani.',
     architecture: [
       'Static-first Astro pages keep client JavaScript to the interactions that need it.',
-      'Turso (libSQL) holds structured content so updates do not require a rebuild of the codebase.',
+      'Turso (libSQL) as the data layer behind structured content.',
+      'Conversion-focused UX that showcases clinical achievements, doctor credentials and online appointment workflows.',
       'Served from Cloudflare\u2019s edge network for fast first loads.',
       'Gallery organised into event sections such as the Australian Awards Short Course and EDAN Shenzhen.',
     ],
@@ -28,7 +29,8 @@ export const projects: Project[] = [
     kind: 'Company platform',
     status: 'Live',
     categories: ['platform'],
-    summary: 'The official platform and healthcare-systems presence for the company I founded.',
+    summary:
+      'The official platform and healthcare-systems presence for the company I founded, serving dental clinics, hospitals and healthcare providers.',
     architecture: [
       'Astro site with typed content, a founder page and a founding-story section.',
       'Tailwind design tokens keep the interface consistent as pages are added.',
@@ -55,11 +57,12 @@ export const projects: Project[] = [
   },
   {
     slug: 'capital-de-venture',
-    title: 'Capital de Venture',
+    title: 'Capital de Venturé',
     kind: 'Venture firm web presence',
     status: 'Live',
     categories: ['platform'],
-    summary: 'The public web presence for the venture capital firm I founded.',
+    summary:
+      'Web presence for the venture firm where I am Founding Partner, centred on early-stage innovation and private equity market dynamics.',
     architecture: [
       'Editorial layout that puts the firm\u2019s thesis and structure ahead of marketing language.',
       'Deployed on Vercel, ready for a back-end build-out as the fund grows.',

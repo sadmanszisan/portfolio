@@ -1,26 +1,53 @@
 ---
 import SectionHead from './SectionHead.astro';
 import { timeline } from '../data/site';
+
+const groups = ['Roles', 'Organizations', 'Education'] as const;
 ---
 
 <section id="track-record" aria-labelledby="track-title" class="border-b border-line py-20 md:py-28">
   <div class="shell grid gap-10 md:grid-cols-12 md:gap-8">
     <div class="md:col-span-3">
-      <SectionHead id="track-title" title="Leadership and track record" />
+      <SectionHead
+        id="track-title"
+        title="Leadership and track record"
+        intro="Current roles, organizations and education, in order of start date."
+      />
     </div>
-    <ol class="md:col-span-9">
+    <div class="space-y-16 md:col-span-9">
       {
-        timeline.map((t) => (
-          <li class="rule timeline-row grid gap-2 py-7 md:grid-cols-9 md:gap-8" data-reveal>
-            <p class="meta md:col-span-2">{t.period}</p>
-            <div class="md:col-span-4">
-              <h3 class="font-medium">{t.role}</h3>
-              <p class="text-mute">{t.organisation}</p>
-            </div>
-            <p class="max-w-md text-mute md:col-span-3">{t.detail}</p>
-          </li>
+        groups.map((g) => (
+          <div>
+            <h3 class="meta mb-4" data-reveal>
+              {g}
+            </h3>
+            <ol>
+              {timeline
+                .filter((t) => t.group === g)
+                .map((t) => (
+                  <li class="rule timeline-row grid gap-5 py-9 md:grid-cols-9 md:gap-8" data-reveal>
+                    <div class="md:col-span-3">
+                      <p class="meta">{t.period}</p>
+                      {t.location && <p class="meta mt-1">{t.location}</p>}
+                    </div>
+                    <div class="md:col-span-6">
+                      <h4 class="text-xl font-medium tracking-tight">{t.role}</h4>
+                      <p class="mt-0.5 text-accent">{t.organisation}</p>
+                      <p class="mt-4 max-w-xl text-mute">{t.detail}</p>
+                      {t.highlights && (
+                        <ul class="hl mt-5 max-w-xl space-y-2.5 text-[0.9375rem] leading-relaxed">
+                          {t.highlights.map((h) => (
+                            <li>{h}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </li>
+                ))}
+            </ol>
+          </div>
         ))
       }
-    </ol>
+    </div>
   </div>
 </section>
