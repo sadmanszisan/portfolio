@@ -3,9 +3,17 @@ import { site } from '../data/site';
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-line py-8">
-  <div class="shell flex flex-wrap items-center justify-between gap-4">
+<footer class="border-t border-line py-10">
+  <div class="shell flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
     <p class="meta">&copy; {year} {site.name}</p>
-    <p class="meta">Built with Astro, Tailwind CSS and TypeScript</p>
+    <ul class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+      <li><a href={`mailto:${site.email}`} class="text-link">Email</a></li>
+      <li>
+        <a href={site.linkedin} class="text-link" target="_blank" rel="noopener noreferrer">
+          LinkedIn<span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      </li>
+      <li><a href="#top" class="text-link">Back to top</a></li>
+    </ul>
   </div>
 </footer>

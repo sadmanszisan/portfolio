@@ -25,15 +25,6 @@ export const capabilities: CapabilityGroup[] = [
     items: ['Astro', 'TypeScript', 'Tailwind CSS', 'Turso (libSQL)', 'Vercel', 'Cloudflare'],
   },
   {
-    title: 'AI-assisted delivery',
-    items: [
-      'AI-assisted development workflows',
-      'Prototype to production in short cycles',
-      'Typed, reviewed and accessible output',
-      'Prompted scaffolding with human architecture decisions',
-    ],
-  },
-  {
     title: 'Product and systems execution',
     items: [
       'Requirements to architecture',

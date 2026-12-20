@@ -6,18 +6,26 @@ import { capabilities } from '../data/site';
 <section id="stack" aria-labelledby="stack-title" class="border-b border-line py-20 md:py-28">
   <div class="shell grid gap-10 md:grid-cols-12 md:gap-8">
     <div class="md:col-span-3">
-      <SectionHead id="stack-title" title="Capabilities and stack" />
+      <SectionHead id="stack-title" title="Capabilities and stack" intro="What I build with, and how projects get delivered." />
     </div>
-    <div class="grid gap-10 md:col-span-9 md:grid-cols-3 md:gap-8">
+    <div class="grid gap-10 md:col-span-9 md:grid-cols-2 md:gap-12">
       {
         capabilities.map((group, i) => (
           <div class="rule pt-5" data-reveal style={`--d: ${i * 80}ms`}>
             <h3 class="font-medium">{group.title}</h3>
-            <ul class="cap-list mt-5 space-y-2.5 text-mute">
-              {group.items.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
+            {i === 0 ? (
+              <ul class="mt-6 flex flex-wrap gap-2" aria-label={group.title}>
+                {group.items.map((item) => (
+                  <li class="chip">{item}</li>
+                ))}
+              </ul>
+            ) : (
+              <ul class="cap-list mt-6 space-y-3 text-mute">
+                {group.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            )}
           </div>
         ))
       }
